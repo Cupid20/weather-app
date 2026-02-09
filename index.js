@@ -35,7 +35,11 @@ const app = document.getElementById('app');
 
 const getWeather = async () => {
     try {
-        const cityName = document.getElementById('searchBarInput').value;
+        const cityName = document.getElementById('searchBarInput').value.trim();
+        if (cityName === '') {
+            alert('You must write something')
+            return;
+        }
 
         const weatherDataFetch = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=f4a3851387ee5f0277426752bb8c1d6d&units=metric`, {
             headers: {
@@ -45,7 +49,6 @@ const getWeather = async () => {
 
         const weatherData = await weatherDataFetch.json();
         localStorage.setItem("lastCity", weatherData.name);
-        console.log(weatherData)
         city.textContent = weatherData.name;
         description.textContent = `${weatherData.weather[0].main}`;
         tempImg.innerHTML = `<img src='https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png'>`;
